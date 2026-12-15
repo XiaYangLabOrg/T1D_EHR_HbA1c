@@ -455,7 +455,6 @@ for(i in 1:12){
     mutate(SPECIMEN_DATE_OFFSET_RELATIVE = as.numeric(SPECIMEN_DATE_OFFSET - reference_date)) %>%
     mutate(RESULT_DATE_OFFSET_RELATIVE = as.numeric(RESULT_DATE_OFFSET - reference_date))
   colnames(T1D_lab) <- tolower(colnames(T1D_lab))
-  write.csv(lab_df, paste0("./intermediate_data/processed_data/T1D_lab_", i, ".csv"), row.names = FALSE)
   
   T1D_lab <- T1D_lab[T1D_lab$lab_loinc %in% c("55454-3", "43150-2", "41995-2", "86910-7",
                                               "4548-4", "71875-9", "17855-8", "96595-4",
@@ -499,10 +498,10 @@ T1D_hba1c_percent[T1D_hba1c_percent$result_num == ">15.0", "result_num"] <- "15.
 T1D_hba1c_percent[T1D_hba1c_percent$result_num == "<14", "result_num"] <- "13.9"
 T1D_hba1c_percent[T1D_hba1c_percent$result_num == "<14.0", "result_num"] <- "13.9"
 T1D_hba1c_percent[T1D_hba1c_percent$result_num == "<4.0", "result_num"] <- "3.9"
-T1D_hba1c_percent[T1D_hba1c_percent$result_num == ">16.8", "result_num"] <- "16.7"
-T1D_hba1c_percent[T1D_hba1c_percent$result_num == ">16.4", "result_num"] <- "16.3"
+T1D_hba1c_percent[T1D_hba1c_percent$result_num == ">16.8", "result_num"] <- "16.9"
+T1D_hba1c_percent[T1D_hba1c_percent$result_num == ">16.4", "result_num"] <- "16.5"
 T1D_hba1c_percent[T1D_hba1c_percent$result_num == "<4.3", "result_num"] <- "4.2"
-T1D_hba1c_percent[T1D_hba1c_percent$result_num == ">15.5", "result_num"] <- "15.4"
+T1D_hba1c_percent[T1D_hba1c_percent$result_num == ">15.5", "result_num"] <- "15.6"
 T1D_hba1c_percent <- subset(T1D_hba1c_percent, result_num != "") ## 20054 lines
 T1D_hba1c_percent$result_num <- as.numeric(T1D_hba1c_percent$result_num)
 T1D_hba1c_percent <- subset(T1D_hba1c_percent, ! is.na(result_num) & result_num <= 20 & result_num >= 2) ## 20048 lines
